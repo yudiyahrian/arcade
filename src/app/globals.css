@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+@import './arcade.css';
+
+/* This arcade is always dark. In the portfolio, the same machines also stand in a light room. */
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-pixel: var(--font-press-start), monospace;
+  --font-body: var(--font-inter), sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-pixel-blue: #3b82f6;
+  --color-pixel-yellow: #eab308;
+  --color-dark-600: #475569;
+  --color-dark-700: #334155;
+  --color-dark-900: #0f172a;
+
+  --background-image-pixel-grid:
+    linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+}
+
+@utility pixel-btn-primary {
+  @apply font-pixel text-xs px-4 py-3 border-3 border-blue-700 bg-blue-600 text-white cursor-pointer select-none transition-all duration-100;
+  box-shadow: 4px 4px 0 #1d4ed8;
+
+  &:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+  }
+}
+
+@utility section-container {
+  @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20;
+}
+
+@utility image-rendering-pixel {
+  image-rendering: pixelated;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
+  :focus-visible {
+    outline: 3px solid #3b82f6;
+    outline-offset: 2px;
+  }
+}
+
+.filter-result-enter { animation: filterResultEnter 0.2s ease-out; }
+@keyframes filterResultEnter {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
